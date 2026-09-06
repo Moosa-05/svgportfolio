@@ -12,7 +12,7 @@ export const CustomCursor: React.FC = () => {
   const [isTouchDevice, setIsTouchDevice] = useState(true);
 
   useEffect(() => {
-    // Touch / mobile detection
+    // Touch & reduced motion checks
     const isTouch =
       'ontouchstart' in window ||
       navigator.maxTouchPoints > 0 ||
@@ -57,19 +57,19 @@ export const CustomCursor: React.FC = () => {
     window.addEventListener('mouseup', onMouseUp);
     window.addEventListener('mouseover', onMouseOver);
 
-    // High performance RAF loop using refs (0 React re-renders on mousemove)
+    // High performance RAF loop using refs
     let animId: number;
     const render = () => {
-      // Lerp trailing position
-      trailingRef.current.x += (mouseRef.current.x - trailingRef.current.x) * 0.2;
-      trailingRef.current.y += (mouseRef.current.y - trailingRef.current.y) * 0.2;
+      // Lerp trailing ring
+      trailingRef.current.x += (mouseRef.current.x - trailingRef.current.x) * 0.22;
+      trailingRef.current.y += (mouseRef.current.y - trailingRef.current.y) * 0.22;
 
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseRef.current.x - 4}px, ${mouseRef.current.y - 4}px, 0)`;
+        dotRef.current.style.transform = `translate3d(${mouseRef.current.x - 3.5}px, ${mouseRef.current.y - 3.5}px, 0)`;
       }
 
       if (ringRef.current) {
-        const ringOffset = isHovered ? 24 : 16;
+        const ringOffset = isHovered ? 20 : 14;
         ringRef.current.style.transform = `translate3d(${trailingRef.current.x - ringOffset}px, ${trailingRef.current.y - ringOffset}px, 0)`;
       }
 
@@ -96,7 +96,7 @@ export const CustomCursor: React.FC = () => {
       <div
         ref={dotRef}
         className={`fixed top-0 left-0 w-2 h-2 rounded-full pointer-events-none z-[9999] transition-transform duration-100 ${
-          isClicking ? 'scale-50 bg-cyan-300' : isHovered ? 'scale-150 bg-cyan-300' : 'bg-cyan-400'
+          isClicking ? 'scale-75 bg-red-500' : isHovered ? 'scale-150 bg-orange-400' : 'bg-orange-500'
         }`}
         style={{ willChange: 'transform' }}
       />
@@ -104,12 +104,12 @@ export const CustomCursor: React.FC = () => {
       {/* Trailing Outer Ring */}
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border transition-all duration-200 ${
+        className={`fixed top-0 left-0 pointer-events-none z-[9998] rounded-full transition-all duration-200 ${
           isHovered
-            ? 'w-12 h-12 bg-cyan-500/15 border-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.4)] scale-110'
+            ? 'w-10 h-10 bg-orange-500/10 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] scale-110'
             : isClicking
-            ? 'w-8 h-8 bg-cyan-500/10 border-cyan-400 scale-90'
-            : 'w-8 h-8 bg-transparent border-cyan-400/40 scale-100'
+            ? 'w-7 h-7 bg-red-500/15 border border-red-500/60 scale-90'
+            : 'w-7 h-7 bg-transparent border border-orange-500/30 scale-100'
         }`}
         style={{ willChange: 'transform' }}
       />

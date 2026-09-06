@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { PERSONAL_INFO } from '../../data/portfolioData';
+import { PERSONAL_INFO, PORTFOLIO_SECTIONS } from '../../data/portfolioData';
 
 interface NavItem {
   name: string;
@@ -10,11 +10,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Contact', href: '#contact' },
+  ...PORTFOLIO_SECTIONS.map((s) => ({ name: s.name, href: s.href })),
 ];
 
 export const Navbar: React.FC = () => {
@@ -68,7 +64,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'py-3 bg-[#0B0F17]/80 backdrop-blur-xl border-b border-sky-500/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
+          ? 'py-3 bg-[#050505]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
           : 'py-6 bg-transparent'
       }`}
     >
@@ -80,7 +76,7 @@ export const Navbar: React.FC = () => {
             onClick={(e) => handleNavClick(e, '#home')}
             className="flex items-center gap-3 group cursor-pointer"
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-cyan-400/60 shadow-[0_0_12px_rgba(6,182,212,0.3)] flex-shrink-0 group-hover:border-cyan-300 group-hover:shadow-[0_0_16px_rgba(6,182,212,0.5)] transition-all">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-orange-500/50 shadow-[0_0_12px_rgba(249,115,22,0.25)] flex-shrink-0 group-hover:border-orange-400 group-hover:shadow-[0_0_16px_rgba(249,115,22,0.4)] transition-all">
               <img
                 src={PERSONAL_INFO.profileImage}
                 alt="Muhammad Moosa Raza"
@@ -88,17 +84,17 @@ export const Navbar: React.FC = () => {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-slate-100 tracking-tight group-hover:text-cyan-400 transition-colors text-sm sm:text-base">
+              <span className="font-display font-bold text-slate-100 tracking-tight group-hover:text-orange-400 transition-colors text-xs sm:text-sm">
                 {PERSONAL_INFO.name}
               </span>
-              <span className="text-[10px] font-mono text-sky-400/70 tracking-widest uppercase">
-                AI / Backend Architecture
+              <span className="text-[10px] font-mono text-zinc-500 tracking-widest uppercase">
+                AI & Backend Engineer
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Items */}
-          <nav className="hidden md:flex items-center gap-1 glass-panel px-4 py-1.5 rounded-full border border-sky-500/15">
+          <nav className="hidden lg:flex items-center gap-1 bg-[#0A0A0A]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -106,14 +102,14 @@ export const Navbar: React.FC = () => {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative px-4 py-1.5 text-xs font-mono tracking-wider transition-colors duration-200 rounded-full ${
-                    isActive ? 'text-cyan-300 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                  className={`relative px-3.5 py-1.5 text-xs font-mono tracking-wider transition-colors duration-200 rounded-full ${
+                    isActive ? 'text-orange-400 font-semibold' : 'text-zinc-400 hover:text-slate-200'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeTabIndicator"
-                      className="absolute inset-0 bg-sky-500/15 border border-cyan-400/30 rounded-full"
+                      className="absolute inset-0 bg-orange-500/10 border border-orange-500/30 rounded-full"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -124,13 +120,13 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Primary CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold text-cyan-950 bg-gradient-to-r from-cyan-400 to-sky-400 rounded-lg hover:brightness-110 shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-semibold text-zinc-950 bg-orange-500 rounded-lg hover:bg-orange-400 shadow-[0_0_20px_rgba(249,115,22,0.3)] transition-all cursor-pointer"
             >
-              <span>Let's Connect</span>
+              <span>Get in Touch</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -138,10 +134,10 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-slate-900/80 border border-sky-500/20 text-slate-300 hover:text-cyan-400 focus:outline-none cursor-pointer"
+            className="lg:hidden p-2 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300 hover:text-orange-400 focus:outline-none cursor-pointer"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -153,18 +149,18 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#0B0F17]/95 backdrop-blur-2xl border-b border-sky-500/20 overflow-hidden"
+            className="lg:hidden bg-[#050505]/95 backdrop-blur-2xl border-b border-white/10 overflow-hidden"
           >
-            <div className="px-4 pt-4 pb-6 space-y-3">
+            <div className="px-4 pt-4 pb-6 space-y-2">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`block px-3 py-2 rounded-lg text-sm font-mono tracking-wide ${
+                  className={`block px-3.5 py-2.5 rounded-lg text-xs font-mono tracking-wide ${
                     activeSection === item.href.substring(1)
-                      ? 'bg-sky-500/15 text-cyan-300 border border-cyan-400/30'
-                      : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                      ? 'bg-orange-500/10 text-orange-400 border border-orange-500/30'
+                      : 'text-zinc-300 hover:bg-zinc-900 hover:text-white'
                   }`}
                 >
                   {item.name}
@@ -174,9 +170,9 @@ export const Navbar: React.FC = () => {
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="block text-center w-full py-2.5 text-xs font-mono font-bold text-cyan-950 bg-gradient-to-r from-cyan-400 to-sky-400 rounded-lg shadow-lg"
+                  className="block text-center w-full py-2.5 text-xs font-mono font-bold text-zinc-950 bg-orange-500 rounded-lg shadow-lg"
                 >
-                  Let's Connect
+                  Get in Touch
                 </a>
               </div>
             </div>

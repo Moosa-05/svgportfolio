@@ -44,6 +44,27 @@ export interface LeadershipItem {
   highlights?: string[];
 }
 
+export interface SectionConfig {
+  id: string;
+  number: string;
+  name: string;
+  href: string;
+}
+
+export const PORTFOLIO_SECTIONS: SectionConfig[] = [
+  { id: 'about', number: '01', name: 'About', href: '#about' },
+  { id: 'experience', number: '02', name: 'Experience', href: '#experience' },
+  { id: 'projects', number: '03', name: 'Projects', href: '#projects' },
+  { id: 'skills', number: '04', name: 'Skills', href: '#skills' },
+  { id: 'education', number: '05', name: 'Education', href: '#education' },
+  { id: 'contact', number: '06', name: 'Contact', href: '#contact' },
+];
+
+export const getSectionNumber = (id: string): string => {
+  const section = PORTFOLIO_SECTIONS.find((s) => s.id === id);
+  return section ? section.number : '00';
+};
+
 export const PERSONAL_INFO = {
   name: 'MUHAMMAD MOOSA RAZA',
   title: 'AI Developer • Backend Engineer • AI/ML Engineer',
