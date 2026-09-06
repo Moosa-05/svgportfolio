@@ -8,7 +8,7 @@ export const About: React.FC = () => {
   const sectionNumber = getSectionNumber('about');
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden bg-[#070707] border-y border-white/5">
+    <section id="about" className="py-24 relative overflow-hidden bg-[#070707]/70 border-y border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Editorial Container */}

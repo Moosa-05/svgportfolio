@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Download, ArrowDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from '../ui/SocialIcons';
+import { GithubIcon, LinkedinIcon } from '../ui/SocialIcons';
 
 export const Hero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -19,31 +19,32 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] pt-32 pb-20 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[90vh] pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[#050505]/70"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[300px] bg-orange-500/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Soft Ambient Background Glows */}
+      <div className="absolute top-1/4 left-1/3 w-[500px] h-[300px] bg-orange-500/10 rounded-full blur-[160px] pointer-events-none z-0" />
+      <div className="absolute top-1/3 right-1/4 w-[400px] h-[300px] bg-red-500/5 rounded-full blur-[160px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
-          {/* Main Editorial Copy */}
+          {/* LEFT COLUMN: Editorial Typography & Actions */}
           <motion.div
-            className="lg:col-span-7 space-y-8"
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 25 }}
+            className="lg:col-span-7 space-y-7 text-left order-1"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Minimal Location & Role Tag */}
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-orange-400 tracking-wider">
+            {/* Location & Role Metadata Tag */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-white/10 text-xs font-mono text-orange-400 tracking-wider uppercase font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
-              <span className="uppercase font-semibold">{PERSONAL_INFO.location}</span>
+              <span>{PERSONAL_INFO.location}</span>
               <span className="text-zinc-600">•</span>
-              <span className="text-zinc-400">AI DEVELOPER & BACKEND ENGINEER</span>
+              <span className="text-zinc-300">AI DEVELOPER & BACKEND ENGINEER</span>
             </div>
 
             {/* Headline Name */}
-            <div className="space-y-2">
+            <div className="space-y-1">
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white font-display leading-[1.05]">
                 MUHAMMAD <br />
                 <span className="text-gradient-orange">MOOSA RAZA</span>
@@ -55,99 +56,77 @@ export const Hero: React.FC = () => {
               {PERSONAL_INFO.tagline}
             </p>
 
-            {/* Primary CTAs */}
+            {/* Primary CTAs with Framer Motion hover & tap states */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
+              <motion.a
                 href="#projects"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg font-mono text-xs font-bold text-zinc-950 bg-orange-500 hover:bg-orange-400 shadow-[0_0_25px_rgba(249,115,22,0.3)] transition-all cursor-pointer group"
+                whileHover={shouldReduceMotion ? {} : { scale: 1.03, y: -2 }}
+                whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-orange-500 hover:bg-orange-400 shadow-[0_0_25px_rgba(249,115,22,0.3)] transition-all cursor-pointer group"
               >
                 <span>View Projects</span>
-                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
-              </a>
+                <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+              </motion.a>
 
-              <button
+              <motion.button
                 onClick={handleDownloadCV}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono text-xs font-semibold text-zinc-200 bg-zinc-900/90 border border-white/10 hover:border-orange-500/40 hover:text-white transition-all cursor-pointer"
+                whileHover={shouldReduceMotion ? {} : { scale: 1.03, y: -2 }}
+                whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-xs font-semibold text-zinc-200 bg-zinc-900/90 border border-white/10 hover:border-orange-500/40 hover:text-white transition-all cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-orange-400" />
+                <Download className="w-4 h-4 text-orange-400" />
                 <span>Download CV</span>
-              </button>
-
-              <a
-                href={PERSONAL_INFO.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-mono text-xs font-medium text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 hover:bg-emerald-950/50 hover:border-emerald-500/40 transition-all cursor-pointer"
-              >
-                <WhatsappIcon className="w-3.5 h-3.5" />
-                <span>WhatsApp</span>
-              </a>
+              </motion.button>
             </div>
 
             {/* Social channels */}
-            <div className="pt-4 flex items-center gap-4 border-t border-white/10">
-              <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">
-                Connect:
-              </span>
-              <div className="flex items-center gap-3">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-orange-400 transition-colors"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
-                <span className="text-zinc-700">•</span>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-orange-400 transition-colors"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
+            <div className="pt-4 flex items-center gap-5 border-t border-white/10 text-xs font-mono text-zinc-400">
+              <span className="text-zinc-500 uppercase tracking-widest">Connect:</span>
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-orange-400 transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+              <span className="text-zinc-700">•</span>
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-orange-400 transition-colors"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </motion.div>
 
-          {/* Profile Image Visual Anchor */}
+          {/* RIGHT COLUMN: Dedicated Portrait Element with Face as Focal Point */}
           <motion.div
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 flex justify-center items-center order-2 lg:order-2"
             initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="relative w-full max-w-sm sm:max-w-md group">
-              {/* Subtle background glow */}
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-orange-500/20 via-red-500/10 to-transparent blur-xl opacity-70 group-hover:opacity-100 transition-opacity" />
+            {/* Frameless Hero Portrait using background.png with progressive bottom mask fade */}
+            <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-none h-[420px] sm:h-[500px] lg:h-[580px] flex justify-center items-start overflow-hidden">
+              
+              {/* background.png Image Element - 100% Opaque & Sharp Face at top, Fading at Bottom */}
+              <img
+                src="/background.png"
+                alt="Muhammad Moosa Raza Hero Portrait"
+                className="w-full h-full object-cover object-top sm:object-[center_10%] filter brightness-110 contrast-105 select-none pointer-events-none"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.7) 75%, rgba(0,0,0,0) 98%)',
+                  maskImage:
+                    'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.7) 75%, rgba(0,0,0,0) 98%)',
+                }}
+              />
 
-              {/* Main Image Container */}
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0A] p-2 group-hover:border-orange-500/40 transition-all shadow-2xl">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/5]">
-                  <img
-                    src={PERSONAL_INFO.profileImage}
-                    alt="Muhammad Moosa Raza — AI Developer & Backend Engineer"
-                    className="w-full h-full object-cover object-top filter brightness-105 contrast-105 group-hover:scale-103 transition-transform duration-700"
-                  />
-                  {/* Subtle vignette overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-transparent to-transparent opacity-80" />
-
-                  {/* Clean Bottom Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between">
-                    <div>
-                      <h2 className="text-sm font-bold text-white font-display">
-                        Muhammad Moosa Raza
-                      </h2>
-                      <p className="text-[11px] font-mono text-orange-400">
-                        AI Applications & Backend Systems
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           </motion.div>
 

@@ -12,14 +12,13 @@ export const CustomCursor: React.FC = () => {
   const [isTouchDevice, setIsTouchDevice] = useState(true);
 
   useEffect(() => {
-    // Touch & reduced motion checks
-    const isTouch =
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0 ||
-      window.matchMedia('(pointer: coarse)').matches;
+    // Touch & reduced motion checks - only disable if purely coarse pointer (no mouse)
+    const isTouchOnly =
+      window.matchMedia('(pointer: coarse)').matches &&
+      !window.matchMedia('(pointer: fine)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isTouch || reducedMotion) {
+    if (isTouchOnly || reducedMotion) {
       setIsTouchDevice(true);
       return;
     }

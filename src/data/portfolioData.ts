@@ -20,6 +20,7 @@ export interface ProjectItem {
   demoUrl?: string;
   highlights: string[];
   architectureNotes?: string;
+  image?: string;
 }
 
 export interface SkillCategory {
@@ -159,6 +160,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'A fully local AI desktop assistant focused on privacy and offline operation, featuring real-time AI streaming, voice input, dynamic model detection, conversation history, local memory, Markdown/code rendering, document processing and vision capabilities.',
     technologies: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'Ollama'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/jarvis.jpg',
     highlights: [
       'Privacy-first architecture with 100% offline LLM execution via Ollama',
       'Real-time token streaming with syntax-highlighted code rendering',
@@ -175,6 +177,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'A local-first desktop application for deep forensic analysis of unfamiliar software repositories. It reconstructs architecture, detects dependencies and technical risks, analyzes Git history, maps import/export relationships, identifies TODO/FIXME markers and generates evidence-grounded AI analysis.',
     technologies: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'SQLite', 'libgit2', 'Ollama'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/archaeologist.jpg',
     highlights: [
       'Native Git repository parsing via Rust libgit2 bindings',
       'Local SQLite index for instant code symbol & dependency traversal',
@@ -191,6 +194,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'An AI document learning platform that transforms PDF, Word, PowerPoint, Excel and text documents into an interactive AI teacher with semantic search, grounded question answering, mathematical rendering and code explanations.',
     technologies: ['React', 'FastAPI', 'Groq', 'Hybrid RAG', 'FAISS', 'Sentence Transformers', 'OCR'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/ai-teacher.jpg',
     highlights: [
       'Hybrid Retrieval-Augmented Generation (RAG) combining BM25 & dense vector embeddings',
       'Multi-format ingestion pipeline supporting PDF, DOCX, PPTX, XLSX, and OCR images',
@@ -207,6 +211,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'A full-stack website analysis system that automatically extracts live website data and evaluates SEO, performance, accessibility, security and content quality before generating intelligent, evidence-based recommendations.',
     technologies: ['Python', 'FastAPI', 'React', 'Playwright', 'HTTP scraping', 'AI'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/website-analyzer.jpg',
     highlights: [
       'Headless browser automation with Playwright for dynamic SPA rendering',
       'Automated extraction of SEO tags, security headers, Lighthouse metrics, and DOM health',
@@ -223,6 +228,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'A real-time AI chat application supporting multiple sessions, dynamic AI personas, avatar customization, persistent conversation history and Firebase-powered real-time synchronization.',
     technologies: ['Flutter', 'Firebase Authentication', 'Firestore', 'Firebase Storage', 'AI'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/persona-chatbot.jpg',
     highlights: [
       'Dynamic AI personality prompt injection for custom conversational behaviors',
       'Real-time state synchronization across devices using Cloud Firestore',
@@ -239,6 +245,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     description: 'An AI interview platform that generates technical questions, evaluates text and voice answers, performs speech transcription, scores responses and provides AI-driven feedback and performance reports.',
     technologies: ['Python', 'Streamlit', 'Gemini', 'DeepSeek', 'SQLite', 'Speech Analysis'],
     githubUrl: 'https://github.com/Moosa-05',
+    image: '/projects/interview-coach.jpg',
     highlights: [
       'Adaptive technical question generator tailored to candidate experience level',
       'Speech-to-text audio transcription and fluency analysis pipeline',

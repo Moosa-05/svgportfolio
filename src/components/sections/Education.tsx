@@ -66,7 +66,7 @@ export const Education: React.FC = () => {
   };
 
   return (
-    <section id="education" className="py-24 relative overflow-hidden bg-[#070707] border-t border-white/5">
+    <section id="education" className="py-24 relative overflow-hidden bg-[#070707]/70 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         
         {/* Section Header */}

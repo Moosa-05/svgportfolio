@@ -67,14 +67,14 @@ export const BackgroundCanvas: React.FC = () => {
     initParticles();
 
     const render = () => {
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.04;
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.04;
+      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.06;
+      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.06;
 
       ctx.clearRect(0, 0, width, height);
 
       // Subtle ambient grid lines
       const gridSize = 64;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
       ctx.lineWidth = 1;
 
       for (let x = 0; x < width; x += gridSize) {
@@ -105,8 +105,8 @@ export const BackgroundCanvas: React.FC = () => {
         const dxMouse = mouseRef.current.x - p.x;
         const dyMouse = mouseRef.current.y - p.y;
         const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-        if (distMouse < 180) {
-          p.alpha = Math.min(0.6, p.baseAlpha + (1 - distMouse / 180) * 0.4);
+        if (distMouse < 220) {
+          p.alpha = Math.min(0.7, p.baseAlpha + (1 - distMouse / 220) * 0.5);
         } else {
           p.alpha = p.baseAlpha;
         }
@@ -122,8 +122,8 @@ export const BackgroundCanvas: React.FC = () => {
           const dy = p.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 120) {
-            const lineAlpha = (1 - dist / 120) * 0.1;
+          if (dist < 130) {
+            const lineAlpha = (1 - dist / 130) * 0.12;
             ctx.strokeStyle = `rgba(249, 115, 22, ${lineAlpha})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
@@ -134,7 +134,7 @@ export const BackgroundCanvas: React.FC = () => {
         }
       }
 
-      // Ambient warm orange radial glow at cursor
+      // Ambient warm orange radial glow at cursor (Cursor-Reactive Spotlight Effect)
       if (mouseRef.current.x > 0 && mouseRef.current.y > 0) {
         const gradient = ctx.createRadialGradient(
           mouseRef.current.x,
@@ -142,10 +142,11 @@ export const BackgroundCanvas: React.FC = () => {
           0,
           mouseRef.current.x,
           mouseRef.current.y,
-          320
+          380
         );
-        gradient.addColorStop(0, 'rgba(249, 115, 22, 0.04)');
-        gradient.addColorStop(0.5, 'rgba(239, 68, 68, 0.015)');
+        gradient.addColorStop(0, 'rgba(249, 115, 22, 0.09)');
+        gradient.addColorStop(0.4, 'rgba(239, 68, 68, 0.03)');
+        gradient.addColorStop(0.8, 'rgba(249, 115, 22, 0.005)');
         gradient.addColorStop(1, 'transparent');
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, width, height);
