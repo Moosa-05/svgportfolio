@@ -79,7 +79,7 @@ export const PERSONAL_INFO = {
   whatsapp: 'https://wa.me/923019450822',
   github: 'https://github.com/Moosa-05',
   linkedin: 'https://www.linkedin.com/in/syed-muhammad-moosa-raza-aa11a2321/',
-  cvPath: '/cv.pdf',
+  cvPath: '/Muhammad-Moosa-Raza-CV.pdf',
   profileImage: '/profile.jpg',
   about: {
     intro: 'Muhammad Moosa Raza is an AI Developer and Software Engineer specializing in backend development and AI/ML application development.',
