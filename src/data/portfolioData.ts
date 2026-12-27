@@ -97,7 +97,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'exp-1',
     role: 'SOFTWARE ENGINEER',
     company: 'Code Lab Innovations',
-    period: 'June 2026 – Present',
+    period: 'June 2026 – December 2026',
     location: 'Lahore, Pakistan',
     type: 'Full-time',
     responsibilities: [
